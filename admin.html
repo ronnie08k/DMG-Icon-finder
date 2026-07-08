@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin — Icon Dentist Finder</title>
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-alt:#F3F5F6; --border:#E3E7EA;
+  --ink:#1A1E22; --ink-soft:#5B6570; --ink-faint:#98A2AC;
+  --teal:#49C5B1; --teal-deep:#2E9C8A; --teal-wash:#E8F7F4;
+  --navy:#004D95; --focus:#2E9C8A; --danger:#C0392B; --danger-wash:#FBEAE8;
+  --shadow: 0 1px 2px rgba(15,25,30,.05), 0 6px 18px rgba(15,25,30,.07);
+  --radius-s:6px; --radius-m:10px;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--surface-alt); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:14.5px; line-height:1.5;
+}
+a{color:var(--navy);}
+button{font:inherit;}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+.site-header{position:relative;background:var(--surface);border-bottom:1px solid var(--border);padding:var(--sp-4) var(--sp-5);}
+.site-header::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal) 0%,var(--navy) 100%);}
+.header-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap;}
+.brand-row{display:flex;align-items:center;gap:var(--sp-3);}
+.brand-name{font-size:1.375rem;font-weight:700;color:var(--navy);letter-spacing:-.01em;}
+.brand-dot{color:var(--teal);}
+.brand-divider{width:1px;height:18px;background:var(--border);}
+.brand-tag{font-size:.6875rem;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-faint);font-weight:700;}
+.who{display:flex;align-items:center;gap:var(--sp-3);font-size:.8125rem;color:var(--ink-soft);}
+.role-chip{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--teal-wash);color:var(--teal-deep);}
+.btn-link{background:none;border:none;color:var(--ink-soft);cursor:pointer;font-size:.8125rem;text-decoration:underline;padding:0;}
+
+.page{max-width:1180px;margin:0 auto;padding:var(--sp-5);}
+
+/* ---- Login screen ---- */
+#login-view{max-width:380px;margin:80px auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-m);padding:var(--sp-6);box-shadow:var(--shadow);}
+#login-view h1{font-size:1.25rem;margin:0 0 var(--sp-4);}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:var(--sp-4);}
+.field label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);}
+.field input,.field select{border:1px solid var(--border);border-radius:var(--radius-s);padding:9px 11px;font:inherit;color:var(--ink);background:var(--surface);}
+.btn{background:var(--teal);color:#fff;font-weight:700;border:none;padding:10px 20px;border-radius:var(--radius-s);cursor:pointer;transition:background .15s ease;}
+.btn:hover{background:var(--navy);}
+.btn:disabled{background:var(--ink-faint);cursor:not-allowed;}
+.btn-danger{background:var(--danger);}
+.btn-danger:hover{background:#8f2a1f;}
+.btn-ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--border);}
+.btn-ghost:hover{background:var(--surface-alt);color:var(--ink);}
+.error-text{color:var(--danger);font-size:.8125rem;margin:var(--sp-2) 0 0;}
+
+/* ---- Tabs ---- */
+.tabs{display:flex;gap:var(--sp-2);margin-bottom:var(--sp-4);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.tab-btn{background:none;border:none;padding:10px 16px;font-size:.875rem;font-weight:600;color:var(--ink-soft);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;}
+.tab-btn.active{color:var(--teal-deep);border-bottom-color:var(--teal);}
+.tab-count{font-variant-numeric:tabular-nums;color:var(--ink-faint);margin-left:4px;}
+
+.panel{display:none;}
+.panel.active{display:block;}
+
+.toolbar-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-4);flex-wrap:wrap;gap:var(--sp-3);}
+.toolbar-row h2{font-size:1.0625rem;margin:0;}
+
+/* ---- Practice cards ---- */
+.practice-list{display:flex;flex-direction:column;gap:var(--sp-3);}
+.practice-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-m);padding:var(--sp-4);}
+.pc-top{display:flex;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;}
+.pc-name{font-weight:700;font-size:1rem;margin:0;}
+.pc-meta{color:var(--ink-soft);font-size:.8125rem;margin:2px 0 0;}
+.pc-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.badge{font-size:.6875rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--teal-wash);color:var(--teal-deep);}
+.badge.approx{background:var(--surface-alt);color:var(--ink-soft);}
+.pc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--sp-3);}
+.pc-actions button{font-size:.8125rem;padding:7px 14px;border-radius:var(--radius-s);border:1px solid var(--border);background:var(--surface);cursor:pointer;}
+.pc-actions button.approve{background:var(--teal);color:#fff;border-color:var(--teal);}
+.pc-actions button.approve:hover{background:var(--teal-deep);}
+.pc-actions button.decline{background:var(--danger-wash);color:var(--danger);border-color:var(--danger-wash);}
+.pc-actions button.decline:hover{background:#f3d2ce;}
+.pc-actions button.delete{color:var(--danger);}
+.pc-actions button:hover{background:var(--surface-alt);}
+.pc-actions button.approve:hover{background:var(--teal-deep);}
+
+.empty{color:var(--ink-faint);padding:var(--sp-6) 0;text-align:center;}
+
+/* ---- Edit / add form (modal-ish inline panel) ---- */
+.overlay{position:fixed;inset:0;background:rgba(20,30,35,.35);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;z-index:100;}
+.overlay[hidden]{display:none;}
+.modal{background:var(--surface);border-radius:var(--radius-m);padding:var(--sp-5);max-width:560px;width:100%;box-shadow:var(--shadow);}
+.modal h3{margin:0 0 var(--sp-4);}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3);}
+.treat-row{display:flex;gap:var(--sp-4);}
+.treat-row label{display:flex;align-items:center;gap:6px;font-weight:400;text-transform:none;letter-spacing:0;font-size:.875rem;}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:var(--sp-4);}
+.geo-preview{font-size:.8125rem;color:var(--ink-soft);margin-top:4px;}
+
+/* ---- Users tab ---- */
+.rep-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-m);overflow:hidden;}
+.rep-table th,.rep-table td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);font-size:.875rem;}
+.rep-table th{background:var(--surface-alt);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);}
+.rep-table tr:last-child td{border-bottom:none;}
+.invite-form{display:flex;gap:var(--sp-3);align-items:flex-end;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-m);padding:var(--sp-4);margin-bottom:var(--sp-4);}
+.invite-form .field{margin-bottom:0;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-row">
+      <span class="brand-name">Icon<span class="brand-dot">.</span></span>
+      <span class="brand-divider"></span>
+      <span class="brand-tag">Admin</span>
+    </div>
+    <div class="who" id="who-box" hidden>
+      <span id="who-name"></span>
+      <span class="role-chip" id="who-role"></span>
+      <button class="btn-link" id="logout-btn">Log out</button>
+    </div>
+  </div>
+</header>
+
+<div id="login-view">
+  <h1>Sign in</h1>
+  <form id="login-form">
+    <div class="field">
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" required autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" required autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn" id="login-btn">Sign in</button>
+    <p class="error-text" id="login-error" style="display:none;"></p>
+  </form>
+</div>
+
+<div class="page" id="app-view" hidden>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="pending">Pending <span class="tab-count" id="count-pending"></span></button>
+    <button class="tab-btn" data-tab="approved">Approved <span class="tab-count" id="count-approved"></span></button>
+    <button class="tab-btn" data-tab="declined">Declined <span class="tab-count" id="count-declined"></span></button>
+    <button class="tab-btn" data-tab="users" id="users-tab-btn" hidden>Users</button>
+  </div>
+
+  <div class="panel active" id="panel-pending" data-status="pending">
+    <div class="toolbar-row"><h2>Pending submissions</h2></div>
+    <div class="practice-list" id="list-pending"></div>
+  </div>
+  <div class="panel" id="panel-approved" data-status="approved">
+    <div class="toolbar-row">
+      <h2>Approved practices</h2>
+      <button class="btn" id="add-practice-btn">+ Add practice directly</button>
+    </div>
+    <div class="practice-list" id="list-approved"></div>
+  </div>
+  <div class="panel" id="panel-declined" data-status="declined">
+    <div class="toolbar-row"><h2>Declined submissions</h2></div>
+    <div class="practice-list" id="list-declined"></div>
+  </div>
+
+  <div class="panel" id="panel-users">
+    <div class="toolbar-row"><h2>Reps &amp; superusers</h2></div>
+    <div class="invite-form">
+      <div class="field">
+        <label for="invite-email">Email</label>
+        <input type="email" id="invite-email">
+      </div>
+      <div class="field">
+        <label for="invite-name">Display name</label>
+        <input type="text" id="invite-name">
+      </div>
+      <div class="field">
+        <label for="invite-role">Role</label>
+        <select id="invite-role">
+          <option value="rep">Rep</option>
+          <option value="superuser">Superuser</option>
+        </select>
+      </div>
+      <button class="btn" id="invite-btn">Invite</button>
+    </div>
+    <p class="error-text" id="users-error" style="display:none;"></p>
+    <table class="rep-table">
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead>
+      <tbody id="reps-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Edit / add practice modal -->
+<div class="overlay" id="practice-overlay" hidden>
+  <div class="modal">
+    <h3 id="modal-title">Edit practice</h3>
+    <form id="practice-form">
+      <div class="field">
+        <label for="f-practiceType">Practice type</label>
+        <select id="f-practiceType">
+          <option>Dental Practice</option>
+          <option>Dental Clinic</option>
+          <option>Hospital or University Clinic</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-name">Name</label><input type="text" id="f-name"></div>
+      <div class="field"><label for="f-street">Street</label><input type="text" id="f-street"></div>
+      <div class="row-2">
+        <div class="field"><label for="f-postcode">Postcode</label><input type="text" id="f-postcode"></div>
+        <div class="field"><label for="f-city">City</label><input type="text" id="f-city"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label for="f-phone">Phone</label><input type="text" id="f-phone"></div>
+        <div class="field"><label for="f-fax">Fax</label><input type="text" id="f-fax"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label for="f-website">Website</label><input type="text" id="f-website"></div>
+        <div class="field"><label for="f-email">Email</label><input type="text" id="f-email"></div>
+      </div>
+      <div class="field">
+        <label>Treatment</label>
+        <div class="treat-row">
+          <label><input type="checkbox" id="f-proximal"> Proximal</label>
+          <label><input type="checkbox" id="f-smooth"> Smooth surface</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Location</label>
+        <button type="button" class="btn-ghost" id="geo-preview-btn" style="align-self:flex-start;">Look up coordinates from address</button>
+        <p class="geo-preview" id="geo-preview-result"></p>
+      </div>
+      <p class="error-text" id="practice-form-error" style="display:none;"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="modal-cancel-btn">Cancel</button>
+        <button type="submit" class="btn" id="modal-save-btn">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// ---- Fill in after creating your Supabase project (Project Settings > API) ----
+const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let session = null;
+let myRole = null;
+let myRepId = null;
+let editingId = null; // null = "add new", otherwise the practice id being edited
+let lastGeo = null;
+
+const loginView = document.getElementById('login-view');
+const appView = document.getElementById('app-view');
+const whoBox = document.getElementById('who-box');
+
+function esc(s){
+  return (s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ---------------- auth ----------------
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errEl = document.getElementById('login-error');
+  errEl.style.display = 'none';
+
+  const btn = document.getElementById('login-btn');
+  btn.disabled = true;
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  btn.disabled = false;
+
+  if (error) {
+    errEl.textContent = error.message;
+    errEl.style.display = 'block';
+    return;
+  }
+  await onSignedIn(data.session);
+});
+
+document.getElementById('logout-btn').addEventListener('click', async () => {
+  await supabaseClient.auth.signOut();
+  location.reload();
+});
+
+async function onSignedIn(sess){
+  session = sess;
+  const { data: rep, error } = await supabaseClient.from('reps').select('id,display_name,role').eq('id', sess.user.id).single();
+  if (error || !rep) {
+    document.getElementById('login-error').textContent = 'This account is not registered as a rep. Contact a superuser.';
+    document.getElementById('login-error').style.display = 'block';
+    await supabaseClient.auth.signOut();
+    return;
+  }
+  myRole = rep.role;
+  myRepId = rep.id;
+
+  loginView.style.display = 'none';
+  appView.hidden = false;
+  whoBox.hidden = false;
+  document.getElementById('who-name').textContent = rep.display_name;
+  document.getElementById('who-role').textContent = rep.role;
+  if (myRole === 'superuser') {
+    document.getElementById('users-tab-btn').hidden = false;
+  }
+
+  loadAllTabs();
+}
+
+// ---------------- tabs ----------------
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'users') loadUsers();
+  });
+});
+
+// ---------------- practices ----------------
+async function loadAllTabs(){
+  await Promise.all([loadStatus('pending'), loadStatus('approved'), loadStatus('declined')]);
+}
+
+async function loadStatus(status){
+  const { data, error } = await supabaseClient.from('practices').select('*').eq('status', status).order('created_at', { ascending: false });
+  document.getElementById('count-' + status).textContent = error ? '' : `(${data.length})`;
+  const listEl = document.getElementById('list-' + status);
+  if (error) {
+    listEl.innerHTML = `<p class="empty">Couldn't load: ${esc(error.message)}</p>`;
+    return;
+  }
+  if (data.length === 0) {
+    listEl.innerHTML = `<p class="empty">Nothing here right now.</p>`;
+    return;
+  }
+  listEl.innerHTML = data.map(p => renderCard(p, status)).join('');
+}
+
+function renderCard(p, status){
+  const tags = (p.interests || '').split(',').map(t => t.trim()).filter(Boolean);
+  const hasCoords = p.lat != null && p.lng != null;
+  // A practice can't go live without a map position — held for manual
+  // placement (via Edit > "look up coordinates") rather than approved blind.
+  const approveBtn = `<button class="approve" data-action="approve" data-id="${p.id}" ${hasCoords ? '' : 'disabled title="Add coordinates via Edit before this can be approved"'}>Approve</button>`;
+  const actions = [];
+  if (status === 'pending') {
+    actions.push(approveBtn);
+    actions.push(`<button class="decline" data-action="decline" data-id="${p.id}">Decline</button>`);
+    actions.push(`<button data-action="edit" data-id="${p.id}">Edit</button>`);
+  } else if (status === 'approved') {
+    actions.push(`<button data-action="edit" data-id="${p.id}">Edit</button>`);
+    actions.push(`<button data-action="pending" data-id="${p.id}">Move to pending</button>`);
+    if (myRole === 'superuser') actions.push(`<button class="delete" data-action="delete" data-id="${p.id}">Delete</button>`);
+  } else if (status === 'declined') {
+    actions.push(approveBtn);
+    actions.push(`<button data-action="edit" data-id="${p.id}">Edit</button>`);
+    actions.push(`<button data-action="pending" data-id="${p.id}">Move to pending</button>`);
+    if (myRole === 'superuser') actions.push(`<button class="delete" data-action="delete" data-id="${p.id}">Delete</button>`);
+  }
+  return `
+    <div class="practice-card" data-id="${p.id}">
+      <div class="pc-top">
+        <div>
+          <p class="pc-name">${esc(p.name)}</p>
+          <p class="pc-meta">${esc(p.street)}, ${esc(p.city)}, ${esc(p.postcode)}</p>
+          <p class="pc-meta">${esc(p.phone || '')} ${p.email ? '&middot; ' + esc(p.email) : ''}</p>
+          <div class="pc-badges">
+            ${tags.map(t => `<span class="badge">${esc(t)}</span>`).join('')}
+            ${p.lat == null ? '<span class="badge approx">No coordinates — needs placement</span>' : (p.approx ? '<span class="badge approx">Approximate location</span>' : '')}
+          </div>
+        </div>
+      </div>
+      <div class="pc-actions">${actions.join('')}</div>
+    </div>
+  `;
+}
+
+document.querySelectorAll('.practice-list').forEach(list => {
+  list.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    const action = btn.dataset.action;
+
+    if (action === 'approve') return updateStatus(id, 'approved');
+    if (action === 'decline') return updateStatus(id, 'declined');
+    if (action === 'pending') return updateStatus(id, 'pending');
+    if (action === 'delete') return deletePractice(id);
+    if (action === 'edit') return openEditModal(id);
+  });
+});
+
+async function updateStatus(id, status){
+  const { error } = await supabaseClient.from('practices').update({
+    status,
+    reviewed_by: myRepId,
+    reviewed_at: new Date().toISOString(),
+  }).eq('id', id);
+  if (error) { alert('Failed to update: ' + error.message); return; }
+  loadAllTabs();
+}
+
+async function deletePractice(id){
+  if (!confirm('Permanently delete this practice? This cannot be undone.')) return;
+  const { error } = await supabaseClient.from('practices').delete().eq('id', id);
+  if (error) { alert('Failed to delete: ' + error.message); return; }
+  loadAllTabs();
+}
+
+// ---------------- add / edit modal ----------------
+const overlay = document.getElementById('practice-overlay');
+const practiceForm = document.getElementById('practice-form');
+
+document.getElementById('add-practice-btn').addEventListener('click', () => openEditModal(null));
+document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+
+function closeModal(){
+  overlay.hidden = true;
+  editingId = null;
+  lastGeo = null;
+  document.getElementById('geo-preview-result').textContent = '';
+  document.getElementById('practice-form-error').style.display = 'none';
+}
+
+async function openEditModal(id){
+  editingId = id;
+  lastGeo = null;
+  document.getElementById('geo-preview-result').textContent = '';
+  document.getElementById('practice-form-error').style.display = 'none';
+  document.getElementById('modal-title').textContent = id ? 'Edit practice' : 'Add practice directly';
+
+  if (id) {
+    const { data: p, error } = await supabaseClient.from('practices').select('*').eq('id', id).single();
+    if (error) { alert('Failed to load: ' + error.message); return; }
+    document.getElementById('f-practiceType').value = p.practice_type || 'Dental Practice';
+    document.getElementById('f-name').value = p.name || '';
+    document.getElementById('f-street').value = p.street || '';
+    document.getElementById('f-postcode').value = p.postcode || '';
+    document.getElementById('f-city').value = p.city || '';
+    document.getElementById('f-phone').value = p.phone || '';
+    document.getElementById('f-fax').value = p.fax || '';
+    document.getElementById('f-website').value = p.website || '';
+    document.getElementById('f-email').value = p.email || '';
+    document.getElementById('f-proximal').checked = (p.interests || '').includes('proximal');
+    document.getElementById('f-smooth').checked = (p.interests || '').includes('smooth surface');
+    lastGeo = { lat: p.lat, lng: p.lng, approx: p.approx, confidence: p.geocode_confidence };
+  } else {
+    practiceForm.reset();
+  }
+  overlay.hidden = false;
+}
+
+document.getElementById('geo-preview-btn').addEventListener('click', async () => {
+  const street = document.getElementById('f-street').value.trim();
+  const postcode = document.getElementById('f-postcode').value.trim();
+  const resultEl = document.getElementById('geo-preview-result');
+  if (!postcode) { resultEl.textContent = 'Enter a postcode first.'; return; }
+
+  resultEl.textContent = 'Looking up…';
+  const res = await fetch('/api/geocode', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+    body: JSON.stringify({ street, postcode }),
+  });
+  const geo = await res.json();
+  if (!res.ok) { resultEl.textContent = 'Error: ' + (geo.error || 'lookup failed'); return; }
+  lastGeo = geo;
+  resultEl.textContent = geo.lat == null
+    ? 'Could not resolve a location — this practice will need manual placement before it can appear on the map.'
+    : `${geo.approx ? 'Approximate' : 'Exact'} match: ${geo.lat.toFixed(5)}, ${geo.lng.toFixed(5)}`;
+});
+
+practiceForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById('practice-form-error');
+  errEl.style.display = 'none';
+
+  const proximal = document.getElementById('f-proximal').checked;
+  const smooth = document.getElementById('f-smooth').checked;
+  const interests = [proximal ? 'proximal' : null, smooth ? 'smooth surface' : null].filter(Boolean).join(', ');
+  if (!interests) {
+    errEl.textContent = 'Select at least one treatment type.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const row = {
+    practice_type: document.getElementById('f-practiceType').value,
+    name: document.getElementById('f-name').value.trim(),
+    street: document.getElementById('f-street').value.trim(),
+    postcode: document.getElementById('f-postcode').value.trim(),
+    city: document.getElementById('f-city').value.trim(),
+    phone: document.getElementById('f-phone').value.trim() || null,
+    fax: document.getElementById('f-fax').value.trim() || null,
+    website: document.getElementById('f-website').value.trim() || null,
+    email: document.getElementById('f-email').value.trim() || null,
+    interests,
+  };
+
+  if (lastGeo) {
+    row.lat = lastGeo.lat;
+    row.lng = lastGeo.lng;
+    row.approx = lastGeo.approx;
+    row.geocode_confidence = lastGeo.confidence;
+  }
+
+  let error;
+  if (editingId) {
+    ({ error } = await supabaseClient.from('practices').update(row).eq('id', editingId));
+  } else {
+    row.status = 'approved';
+    row.source = 'rep_added';
+    row.consent_given = true;
+    row.consent_at = new Date().toISOString();
+    row.reviewed_by = myRepId;
+    row.reviewed_at = new Date().toISOString();
+    ({ error } = await supabaseClient.from('practices').insert(row));
+  }
+
+  if (error) {
+    errEl.textContent = error.message;
+    errEl.style.display = 'block';
+    return;
+  }
+  closeModal();
+  loadAllTabs();
+});
+
+// ---------------- users (superuser only) ----------------
+async function loadUsers(){
+  const tbody = document.getElementById('reps-tbody');
+  const errEl = document.getElementById('users-error');
+  errEl.style.display = 'none';
+
+  const res = await fetch('/api/admin/users', {
+    headers: { Authorization: `Bearer ${session.access_token}` },
+  });
+  const reps = await res.json();
+  if (!res.ok) {
+    errEl.textContent = reps.error || 'Failed to load reps';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  tbody.innerHTML = reps.map(r => `
+    <tr>
+      <td>${esc(r.display_name)}</td>
+      <td>${esc(r.email)}</td>
+      <td>${esc(r.role)}</td>
+      <td>${r.id === myRepId ? '' : `<button class="btn-link" data-remove="${r.id}">Remove</button>`}</td>
+    </tr>
+  `).join('');
+}
+
+document.getElementById('invite-btn').addEventListener('click', async () => {
+  const email = document.getElementById('invite-email').value.trim();
+  const displayName = document.getElementById('invite-name').value.trim();
+  const role = document.getElementById('invite-role').value;
+  const errEl = document.getElementById('users-error');
+  errEl.style.display = 'none';
+
+  if (!email || !displayName) {
+    errEl.textContent = 'Email and display name are required.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const res = await fetch('/api/admin/users', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+    body: JSON.stringify({ email, displayName, role }),
+  });
+  const body = await res.json();
+  if (!res.ok) {
+    errEl.textContent = body.error || 'Failed to invite';
+    errEl.style.display = 'block';
+    return;
+  }
+  document.getElementById('invite-email').value = '';
+  document.getElementById('invite-name').value = '';
+  loadUsers();
+});
+
+document.getElementById('reps-tbody').addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-remove]');
+  if (!btn) return;
+  if (!confirm('Remove this account? They will no longer be able to sign in.')) return;
+
+  const res = await fetch(`/api/admin/users?id=${encodeURIComponent(btn.dataset.remove)}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${session.access_token}` },
+  });
+  const body = await res.json();
+  if (!res.ok) { alert(body.error || 'Failed to remove'); return; }
+  loadUsers();
+});
+
+// ---------------- boot ----------------
+(async () => {
+  const { data } = await supabaseClient.auth.getSession();
+  if (data.session) await onSignedIn(data.session);
+})();
+</script>
+</body>
+</html>

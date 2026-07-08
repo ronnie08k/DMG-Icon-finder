@@ -729,6 +729,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   color:var(--ink-soft);
   font-size:.9375rem;
 }
+.registration-cta{
+  display:inline-block;margin-top:var(--sp-3);font-size:.8125rem;font-weight:600;
+  color:var(--teal-deep);text-decoration:none;
+}
+.registration-cta:hover{text-decoration:underline;}
 
 .toolbar{
   position:sticky; top:0; z-index:20;
@@ -884,6 +889,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <img class="dmg-logo" src="data:image/png;base64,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" alt="DMG logo" width="382" height="93" />
       </div>
       <p class="header-lede">Find a dental practice offering Icon resin infiltration &mdash; a drill-free, anaesthesia-free treatment for white spots and early proximal caries, completed in a single visit.</p>
+      <a class="registration-cta" href="register.html">Are you a dental practice? Registration Icon Dentist Finder &rarr;</a>
     </div>
   </header>
 
@@ -897,7 +903,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         </button>
       </label>
       <div class="toolbar-meta">
-        <span id="result-count" class="result-count">28 providers</span>
+        <span id="result-count" class="result-count">Loading providers&hellip;</span>
         <div class="legend">
           <span class="legend-item"><i class="pin-swatch"></i>Verified address</span>
           <span class="legend-item"><i class="pin-swatch pin-approx"></i>Approximate address</span>
@@ -919,7 +925,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   </main>
 
   <footer class="site-footer">
-    <p>Data sourced from the official Icon Dentist Finder (<a href="https://drilling-no-thanks.com/en/dentist-finder" target="_blank" rel="noopener">drilling-no-thanks.com</a>), retrieved 7 July 2026 &middot; 28 UK-registered providers of Icon resin infiltration treatment &middot; independent directory, not an official DMG/Icon product. Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+    <p>UK-registered providers of Icon resin infiltration treatment, reviewed and maintained by the Icon UK team &middot; independent directory, not an official DMG/Icon product. Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
   </footer>
 </div>
 
@@ -942,6 +948,7 @@ const __loadingOverlay = document.getElementById('loading-overlay');
 const MIN_DISPLAY_MS = 2600;
 const HARD_CAP_MS = 8000;
 let __ready = false;
+let __dataReady = false;
 let __overlayHidden = false;
 function hideOverlay(){
   if (__overlayHidden) return;
@@ -950,13 +957,14 @@ function hideOverlay(){
   setTimeout(() => { __loadingOverlay.style.display = 'none'; }, 450);
 }
 function tryHideOverlay(){
-  if (!__ready) return;
+  if (!__ready || !__dataReady) return;
   setTimeout(hideOverlay, Math.max(0, MIN_DISPLAY_MS - (Date.now() - __loadStart)));
 }
 setTimeout(hideOverlay, HARD_CAP_MS);
 
-const PINS = [{"name": "Riverside Dental Practice", "street": "22 The Causeway", "city": "Bishops Stortford", "postcode": "CM23 2EJ", "phone": "01279652344", "email": "contact@riversidedentist.co.uk", "website": "www.riversidedentist.co.uk", "website_link": "http://www.riversidedentist.co.uk", "interests": "smooth surface", "approx": false, "x": 383.76, "y": 562.4, "lat": 51.869933, "lng": 0.1628336}, {"name": "Smmmile Store", "street": "1-4 The Arcade", "city": "Bristol", "postcode": "BS1 3JA", "phone": "01174620100", "email": "bristol@smmmile.store", "website": "", "website_link": "http://", "interests": "proximal, smooth surface", "approx": false, "x": 256.43, "y": 595.08, "lat": 51.4575549, "lng": -2.590103}, {"name": "{my}dentist", "street": "53 Risbygate Street", "city": "Bury St. Edmunds", "postcode": "IP33 3AZ", "phone": "01284 764666", "email": "burystedmunds2-rec@mydentist.co.uk", "website": "", "website_link": "http://", "interests": "proximal, smooth surface", "approx": false, "x": 408.8, "y": 532.48, "lat": 52.2474071, "lng": 0.7042507}, {"name": "Y Bont Faen Dental Centre", "street": "64C Eastgate", "city": "Cowbridge", "postcode": "CF71 7AB", "phone": "07540426730", "email": "admin@ybontfaendental.com", "website": "www.ybontfaendental.com", "website_link": "http://www.ybontfaendental.com", "interests": "smooth surface", "approx": false, "x": 216.88, "y": 594.82, "lat": 51.4608429, "lng": -3.4451004}, {"name": "The Village Dental Practice", "street": "WARRINGTON ROAD", "city": "Culcheth", "postcode": "WA3 5HH", "phone": "01925765757", "email": "info@culchethvillagedental.co.uk", "website": "", "website_link": "http://", "interests": "proximal, smooth surface", "approx": false, "x": 260.27, "y": 436.75, "lat": 53.4553398, "lng": -2.5071232}, {"name": "Worcester road dental practice", "street": "91 Worcester road", "city": "Droitwich", "postcode": "WR9 8AQ", "phone": "01905796331", "email": "gwilson282@yahoo.co.uk", "website": "", "website_link": "http://", "interests": "proximal, smooth surface", "approx": false, "x": 276.69, "y": 531.32, "lat": 52.2620246, "lng": -2.15206}, {"name": "{my}dentist Gosport", "street": "South Street", "city": "Gosport", "postcode": "PO12 1ER", "phone": "02392525415", "email": "gosport-tco@mydentist.co.uk", "website": "https://www.mydentist.co.uk/dentists/practices/england/south-east-england/gosport/south-street", "website_link": "https://www.mydentist.co.uk/dentists/practices/england/south-east-england/gosport/south-street", "interests": "proximal, smooth surface", "approx": false, "x": 323.99, "y": 647.7, "lat": 50.7936642, "lng": -1.1293781}, {"name": "Dentology Grimsby", "street": "5 - 7 Hainton Avenue", "city": "Grimsby", "postcode": "DN32 9AS", "phone": "01472 359814", "email": "enquiries@dentologyhealthcare.co.uk", "website": "www.dentology-grimsby.co.uk", "website_link": "http://www.dentology-grimsby.co.uk", "interests": "proximal, smooth surface", "approx": false, "x": 372.75, "y": 427.97, "lat": 53.5660308, "lng": -0.0752542}, {"name": "Kirriemuir Dental Practice", "street": "120 Roods", "city": "Kirriemuir", "postcode": "DD8 4HQ", "phone": "01575572711", "email": "mail@kirriemuirdentalpractice.com", "website": "https://www.kirriemuirdentalpractice.com", "website_link": "https://www.kirriemuirdentalpractice.com", "interests": "smooth surface", "approx": false, "x": 237.14, "y": 181.25, "lat": 56.6789958, "lng": -3.0070918}, {"name": "City Dental (Justin)", "street": "51-57 East Bond Street", "city": "Leicester", "postcode": "LE1 4SX", "phone": "01162514577", "email": "city.dental@nhs.net", "website": "", "website_link": "http://", "interests": "proximal, smooth surface", "approx": false, "x": 323.66, "y": 501.5, "lat": 52.6383245, "lng": -1.1364205}, {"name": "Woodford Dental Care", "street": "6 The Broadway", "city": "London", "postcode": "IG8 0HL", "phone": "02085040262", "email": "reception@woodforddentalcare.co.uk", "website": "https://www.woodforddentalcare.co.uk/", "website_link": "https://www.woodforddentalcare.co.uk/", "interests": "smooth surface", "approx": false, "x": 377.77, "y": 583.18, "lat": 51.6076921, "lng": 0.0333649}, {"name": "Dr Julie Mahmoud My Dentist Putney", "street": "22 Point Pleasant", "city": "London", "postcode": "SW18 1GG", "phone": "7966016012", "email": "juliemahmoud@hotmail.co.uk", "website": "", "website_link": "http://", "interests": "proximal, smooth surface", "approx": false, "x": 367.0, "y": 594.77, "lat": 51.4614489, "lng": -0.1993737}, {"name": "Twickel Dental and Aesthetics", "street": "23 Barrow Street", "city": "Much wenloch", "postcode": "TF13 6EN", "phone": "01952 728799", "email": "gwilson282@yahoo.co.uk", "website": "https://www.twickel-dental.co.uk/", "website_link": "https://www.twickel-dental.co.uk/", "interests": "proximal, smooth surface", "approx": false, "x": 257.96, "y": 504.89, "lat": 52.5955848, "lng": -2.557106}, {"name": "St Mary's Dental Practice", "street": "3 St Mary's Place", "city": "Newcastle upon Tyne", "postcode": "NE1 7PG", "phone": "0191 232 4233", "email": "hello@stmarysdentalpractice.com", "website": "www.stmarysdentalpractice.com", "website_link": "http://www.stmarysdentalpractice.com", "interests": "proximal, smooth surface", "approx": false, "x": 301.62, "y": 316.09, "lat": 54.9776846, "lng": -1.6129979}, {"name": "Woodham Dental Surgery", "street": "1 St Elizabeth Close", "city": "Newton Aycliffe", "postcode": "DL54UE", "phone": "01325 300468", "email": "enquiries@woodhamdental.co.uk", "website": "www.woodhamdental.co.uk", "website_link": "http://www.woodhamdental.co.uk", "interests": "proximal, smooth surface", "approx": false, "x": 303.78, "y": 343.37, "lat": 54.6334543, "lng": -1.5664260999999442}, {"name": "Pocklington Dental", "street": "4 Barmby Road, Pocklington", "city": "Pocklington", "postcode": "YO42 2DP", "phone": "01759283129", "email": "admin@pocklingtondental.co.uk", "website": "www.pocklingtondental.co.uk", "website_link": "http://www.pocklingtondental.co.uk", "interests": "smooth surface", "approx": false, "x": 340.03, "y": 398.93, "lat": 53.932532, "lng": -0.782547}, {"name": "mydentist", "street": "baglan bay retail park", "city": "Port Talbot", "postcode": "SA12 7BZ", "phone": "01639877785", "email": "porttalbot1-pm@mydentist.co.uk", "website": "", "website_link": "http://", "interests": "proximal, smooth surface", "approx": false, "x": 199.99, "y": 583.56, "lat": 51.6029502, "lng": -3.8104011}, {"name": "Holly Dental Practice", "street": "11 Moor Park Avenue", "city": "Preston", "postcode": "PR1 6AS", "phone": "01772561748", "email": "reception@hollydental.co.uk", "website": "https://www.hollydental.co.uk/", "website_link": "https://www.hollydental.co.uk/", "interests": "proximal, smooth surface", "approx": false, "x": 251.18, "y": 411.71, "lat": 53.7712357, "lng": -2.7036454}, {"name": "Dumpton Park Dental Surgery", "street": "246 Hereson Road", "city": "Ramsgate", "postcode": "CT11 7ET", "phone": "+44 7742 403669", "email": "abayross@mydentist.co.uk", "website": "", "website_link": "http://", "interests": "smooth surface", "approx": false, "x": 442.24, "y": 604.03, "lat": 51.3446754, "lng": 1.4271765}, {"name": "Dr Kiran Shankla - Kendrick View Dental Practice", "street": "39 London Road", "city": "Reading", "postcode": "RG1 5BL", "phone": "0118 9590222", "email": "reception@kendrickdental.co.uk", "website": "www.kendrickdental.co.uk", "website_link": "http://www.kendrickdental.co.uk", "interests": "proximal, smooth surface", "approx": false, "x": 331.6, "y": 595.61, "lat": 51.4509499, "lng": -0.9647661}, {"name": "Honeyfields Dental", "street": "Rhyl Road, Rhuddlan", "city": "Rhyl", "postcode": "LL18 2TP", "phone": "01745591728", "email": "info@honeyfields-dental.co.uk", "website": "", "website_link": "http://", "interests": "proximal, smooth surface", "approx": false, "x": 216.1, "y": 449.56, "lat": 53.2936077, "lng": -3.4620424}, {"name": "Joseph Family Dental Care", "street": "41 Broom Road", "city": "Rotherham", "postcode": "S60 2SW", "phone": "01709372244", "email": "broom@josephfamilydental.co.uk", "website": "https://josephfamilydental.co.uk/", "website_link": "https://josephfamilydental.co.uk/", "interests": "proximal, smooth surface", "approx": false, "x": 314.17, "y": 439.19, "lat": 53.4244705, "lng": -1.3416387}, {"name": "{my}dentist Avante Dental Care", "street": "Lysander House, Falcon Court, Preston Farm Industrial Estate", "city": "Stockton On Tees", "postcode": "TS18 3TX", "phone": "01642676793", "email": "avantedentalcare-tco@mydentist.co.uk", "website": "www.mydentist.co.uk", "website_link": "http://www.mydentist.co.uk", "interests": "smooth surface", "approx": true, "x": 315.1, "y": 350.35, "lat": 54.5454435, "lng": -1.3217045}, {"name": "Oxshott Dental", "street": "Winkfield, Steels lane, oxshott", "city": "Surrey", "postcode": "KT22 0RD", "phone": "01372843552", "email": "info@oxshottdental.com", "website": "Www.oxshottdental.com", "website_link": "http://Www.oxshottdental.com", "interests": "proximal, smooth surface", "approx": true, "x": 343.96, "y": 596.31, "lat": 51.4420486, "lng": -0.6975153}, {"name": "Dentalcare group", "street": "The Halve", "city": "Trowbridge", "postcode": "BA14 8SA", "phone": "01225430545", "email": "info@dentalcaretrowbridge.co.uk", "website": "https://dentalcaretrowbridge.co.uk/", "website_link": "https://dentalcaretrowbridge.co.uk/", "interests": "proximal, smooth surface", "approx": false, "x": 274.27, "y": 605.73, "lat": 51.3232285, "lng": -2.2043228}, {"name": "Neel Dentistry", "street": "43 High Street", "city": "Welwyn", "postcode": "AL6 9EE", "phone": "01438712713", "email": "info@neeldentistry.com", "website": "www.neeldentistry.com", "website_link": "http://www.neeldentistry.com", "interests": "proximal, smooth surface", "approx": false, "x": 366.24, "y": 565.58, "lat": 51.829853, "lng": -0.2159406}, {"name": "WeLoveTeeth", "street": "Elmgrove House, Elmgrove Road", "city": "Weybridge", "postcode": "KT13 8NZ", "phone": "01932 701234", "email": "smile@weloveteeth.co.uk", "website": "www.weloveteeth.co.uk", "website_link": "http://www.weloveteeth.co.uk", "interests": "proximal, smooth surface", "approx": false, "x": 355.04, "y": 601.75, "lat": 51.3733577, "lng": -0.4580309}, {"name": "Wisbech Museum Square", "street": "4 MUSEUM SQUARE", "city": "Wisbech", "postcode": "PE13 1ES", "phone": "01945583199", "email": "nikki@4stonecottage.co.uk", "website": "", "website_link": "http://", "interests": "proximal, smooth surface", "approx": false, "x": 383.67, "y": 499.45, "lat": 52.6641438, "lng": 0.161005}];
-PINS.forEach((p, i) => { p._idx = i; });
+// ---- Fill in after creating your Supabase project (Project Settings > API) ----
+const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
 
 const listEl = document.getElementById('clinic-list');
 const searchEl = document.getElementById('search');
@@ -970,20 +978,15 @@ function esc(s){
 function titleCase(s){
   return (s||'').split(' ').map(w => w ? w[0].toUpperCase()+w.slice(1).toLowerCase() : w).join(' ');
 }
-PINS.forEach(p => {
-  p._tags = p.interests.split(',').map(t => t.trim()).filter(Boolean).map(t => titleCase(t));
-  p._phoneHref = 'tel:' + p.phone.replace(/[^\d+]/g, '');
-});
 
 const NAVY = '#004D95', TEAL = '#49C5B1', TEAL_DEEP = '#2E9C8A';
 const CARTO_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
 
+// Map/tiles start loading immediately, independent of the practices fetch
+// below, so the two run in parallel rather than one waiting on the other.
 const map = L.map('map', { scrollWheelZoom: true });
 const baseTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, attribution: CARTO_ATTR }).addTo(map);
 baseTiles.on('load', () => { __ready = true; tryHideOverlay(); });
-
-const allBounds = L.latLngBounds(PINS.map(p => [p.lat, p.lng]));
-map.fitBounds(allBounds, { padding: [28, 28] });
 
 function markerColors(p, active){
   return {
@@ -992,24 +995,52 @@ function markerColors(p, active){
   };
 }
 
-const markers = PINS.map(p => {
-  const c = markerColors(p, false);
-  const marker = L.circleMarker([p.lat, p.lng], {
-    radius: 8, weight: 1.5, color: c.color, fillColor: c.fillColor,
-    fillOpacity: p.approx ? 0 : 0.95
-  });
-  marker.bindTooltip(`${esc(p.name)}<span>${esc(p.city)}</span>`, { direction:'top', offset:[0,-6], className:'clinic-tooltip' });
-  marker.on('click', () => selectPractice(p._idx, true));
-  marker.addTo(map);
-  return marker;
-});
-
+let PINS = [];
+let markers = [];
+let allBounds = null;
 let activeIdx = null;
+
+// Renders the fetched practices: markers, list, search wiring. Everything in
+// here used to run at the top level against a build-time embedded array;
+// now it runs once against whatever the Supabase fetch below resolves with.
+function initApp(pins){
+  PINS = pins;
+  PINS.forEach((p, i) => {
+    p._idx = i;
+    p._tags = (p.interests || '').split(',').map(t => t.trim()).filter(Boolean).map(t => titleCase(t));
+    p._phoneHref = 'tel:' + (p.phone || '').replace(/[^\d+]/g, '');
+    const w = (p.website || '').toLowerCase();
+    p.website_link = p.website ? ((w.startsWith('http://') || w.startsWith('https://')) ? p.website : 'http://' + p.website) : '';
+  });
+
+  const locatable = PINS.filter(p => p.lat != null && p.lng != null);
+  allBounds = locatable.length
+    ? L.latLngBounds(locatable.map(p => [p.lat, p.lng]))
+    : L.latLngBounds([[49.9, -8], [59, 2]]); // rough UK bounds, used only if nothing is locatable yet
+  map.fitBounds(allBounds, { padding: [28, 28] });
+
+  markers = PINS.map(p => {
+    if (p.lat == null || p.lng == null) return null; // awaiting manual placement, not shown on the map
+    const c = markerColors(p, false);
+    const marker = L.circleMarker([p.lat, p.lng], {
+      radius: 8, weight: 1.5, color: c.color, fillColor: c.fillColor,
+      fillOpacity: p.approx ? 0 : 0.95
+    });
+    marker.bindTooltip(`${esc(p.name)}<span>${esc(p.city)}</span>`, { direction:'top', offset:[0,-6], className:'clinic-tooltip' });
+    marker.on('click', () => selectPractice(p._idx, true));
+    marker.addTo(map);
+    return marker;
+  });
+
+  applyFilter();
+  updateClearBtn();
+}
 
 function setActive(idx, panMap){
   activeIdx = idx;
   document.querySelectorAll('.clinic-card').forEach(el => el.classList.toggle('active', +el.dataset.idx === idx));
   markers.forEach((m, i) => {
+    if (!m) return;
     const p = PINS[i];
     const isActive = i === idx;
     const c = markerColors(p, isActive);
@@ -1018,7 +1049,7 @@ function setActive(idx, panMap){
   });
   if (panMap && idx != null) {
     const p = PINS[idx];
-    map.panTo([p.lat, p.lng]);
+    if (p.lat != null && p.lng != null) map.panTo([p.lat, p.lng]);
   }
 }
 
@@ -1094,6 +1125,7 @@ function applyFilter(){
   const filteredIdx = new Set(filtered.map(p => p._idx));
   renderList(filtered);
   markers.forEach((m, i) => {
+    if (!m) return;
     const p = PINS[i];
     const visible = filteredIdx.has(i);
     m.setStyle({ opacity: visible ? 1 : 0.1, fillOpacity: visible ? (p.approx ? 0 : 0.95) : 0.05 });
@@ -1104,8 +1136,9 @@ function applyFilter(){
     emptyEl.textContent = `No providers match "${searchEl.value.trim()}". Try a different town or postcode.`;
   } else {
     emptyEl.hidden = true;
-    if (q) map.fitBounds(L.latLngBounds(filtered.map(p => [p.lat, p.lng])), { padding: [28, 28], maxZoom: 12 });
-    else map.fitBounds(allBounds, { padding: [28, 28] });
+    const filteredLocatable = filtered.filter(p => p.lat != null && p.lng != null);
+    if (q && filteredLocatable.length) map.fitBounds(L.latLngBounds(filteredLocatable.map(p => [p.lat, p.lng])), { padding: [28, 28], maxZoom: 12 });
+    else if (!q) map.fitBounds(allBounds, { padding: [28, 28] });
   }
 }
 
@@ -1118,8 +1151,29 @@ clearBtn.addEventListener('click', () => {
   clearSelection();
   searchEl.focus();
 });
-applyFilter();
-updateClearBtn();
+
+// Practices now live in Supabase, not baked into this file — reps approving
+// or editing a listing in admin.html is reflected here on the next load,
+// with no rebuild or redeploy. A slow/failed fetch still reveals the page
+// (respecting the loading splash's hard cap) rather than hanging forever.
+async function loadPractices(){
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/practices?status=eq.approved&select=*`,
+      { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } }
+    );
+    if (!res.ok) throw new Error('Bad response from server');
+    const data = await res.json();
+    initApp(data);
+  } catch (err) {
+    initApp([]);
+    emptyEl.hidden = false;
+    emptyEl.textContent = "We couldn't load the latest listings. Please refresh the page, or try again shortly.";
+  }
+  __dataReady = true;
+  tryHideOverlay();
+}
+loadPractices();
 </script>
 </body>
 </html>

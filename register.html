@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registration — Icon Dentist Finder</title>
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-alt:#F3F5F6; --border:#E3E7EA;
+  --ink:#1A1E22; --ink-soft:#5B6570; --ink-faint:#98A2AC;
+  --teal:#49C5B1; --teal-deep:#2E9C8A; --teal-wash:#E8F7F4;
+  --navy:#004D95; --focus:#2E9C8A; --danger:#C0392B;
+  --shadow: 0 1px 2px rgba(15,25,30,.05), 0 6px 18px rgba(15,25,30,.07);
+  --radius-s:6px; --radius-m:10px;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px; line-height:1.5;
+}
+a{color:var(--navy);}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.page{max-width:720px;margin:0 auto;padding:0 var(--sp-5) var(--sp-7);}
+
+.site-header{position:relative;background:var(--surface);border-bottom:1px solid var(--border);padding:var(--sp-5);margin-bottom:var(--sp-6);}
+.site-header::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal) 0%,var(--navy) 100%);}
+.header-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap;}
+.brand-row{display:flex;align-items:center;gap:var(--sp-3);}
+.brand-name{font-size:1.75rem;font-weight:700;color:var(--navy);letter-spacing:-.01em;}
+.brand-dot{color:var(--teal);}
+.brand-divider{width:1px;height:20px;background:var(--border);}
+.brand-tag{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-faint);font-weight:700;}
+.back-link{font-size:.875rem;color:var(--ink-soft);text-decoration:none;}
+.back-link:hover{color:var(--teal-deep);}
+
+h1{font-size:1.5rem;letter-spacing:-.01em;margin:0 0 var(--sp-2);}
+.intro{color:var(--ink-soft);margin:0 0 var(--sp-6);max-width:60ch;}
+
+form{display:flex;flex-direction:column;gap:var(--sp-5);}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);}
+.field .hint{font-size:.75rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint);}
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field select{
+  border:1px solid var(--border);border-radius:var(--radius-s);padding:10px 12px;
+  font:inherit;color:var(--ink);background:var(--surface);
+}
+.field input:focus,.field select:focus{border-color:var(--teal-deep);}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);}
+@media (max-width:560px){ .row-2{grid-template-columns:1fr;} }
+
+.checkbox-row{display:flex;align-items:flex-start;gap:10px;}
+.checkbox-row input{margin-top:3px;flex:none;}
+.treatment-group{display:flex;gap:var(--sp-5);flex-wrap:wrap;}
+.treatment-group label{display:flex;align-items:center;gap:8px;font-size:.9375rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink);}
+
+.consent-box{background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-m);padding:var(--sp-4);}
+.consent-text{font-size:.8125rem;color:var(--ink-soft);line-height:1.6;margin:0 0 var(--sp-3);}
+.consent-text a{color:var(--navy);}
+
+.btn-submit{
+  align-self:flex-start;background:var(--teal);color:#fff;font-weight:700;font-size:.9375rem;
+  border:none;padding:12px 28px;border-radius:var(--radius-s);cursor:pointer;
+  transition:background .15s ease;
+}
+.btn-submit:hover{background:var(--navy);}
+.btn-submit:disabled{background:var(--ink-faint);cursor:not-allowed;}
+
+.error-text{color:var(--danger);font-size:.8125rem;margin:0;}
+.field.has-error input,.field.has-error select{border-color:var(--danger);}
+
+#confirmation{display:none;text-align:center;padding:var(--sp-7) var(--sp-4);}
+#confirmation h2{color:var(--teal-deep);}
+#confirmation p{color:var(--ink-soft);max-width:50ch;margin:var(--sp-3) auto 0;}
+
+/* honeypot: present in the DOM for bots that fill in every field, invisible
+   and unreachable for real visitors */
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-row">
+      <span class="brand-name">Icon<span class="brand-dot">.</span></span>
+      <span class="brand-divider"></span>
+      <span class="brand-tag">Dentist Finder Registration</span>
+    </div>
+    <a class="back-link" href="index.html">&larr; Back to the clinic finder</a>
+  </div>
+</header>
+
+<div class="page">
+  <div id="form-view">
+    <h1>Registration for the Icon Dentist Finder</h1>
+    <p class="intro">Show potential patients that you offer the gentle Icon infiltration treatment method. Getting listed is easy — register below and a member of the team will review your details shortly.</p>
+
+    <form id="reg-form" novalidate>
+      <div class="field">
+        <label for="practiceType">Practice type *</label>
+        <select id="practiceType" name="practiceType" required>
+          <option value="">Please select&hellip;</option>
+          <option>Dental Practice</option>
+          <option>Dental Clinic</option>
+          <option>Hospital or University Clinic</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="name">Name of dental practice *</label>
+        <input type="text" id="name" name="name" required autocomplete="organization">
+      </div>
+
+      <div class="field">
+        <label for="street">Street *</label>
+        <input type="text" id="street" name="street" required autocomplete="street-address">
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="postcode">Postcode *</label>
+          <input type="text" id="postcode" name="postcode" required autocomplete="postal-code">
+        </div>
+        <div class="field">
+          <label for="city">City *</label>
+          <input type="text" id="city" name="city" required autocomplete="address-level2">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Country</label>
+        <input type="text" value="United Kingdom" disabled>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="phone">Telephone *</label>
+          <input type="tel" id="phone" name="phone" required autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="fax">Fax <span class="hint">(optional)</span></label>
+          <input type="text" id="fax" name="fax" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="website">Website <span class="hint">(optional)</span></label>
+          <input type="text" id="website" name="website" autocomplete="url">
+        </div>
+        <div class="field">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Type of treatment *</label>
+        <div class="treatment-group">
+          <label><input type="checkbox" id="treatmentProximal" name="treatmentProximal"> Proximal</label>
+          <label><input type="checkbox" id="treatmentSmooth" name="treatmentSmooth"> Smooth surface</label>
+        </div>
+      </div>
+
+      <div class="field hp-field" aria-hidden="true">
+        <label for="website2">Leave this field blank</label>
+        <input type="text" id="website2" name="website2" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="consent-box">
+        <p class="consent-text"><strong>Your consent declaration pursuant to data protection law *</strong></p>
+        <p class="consent-text">I hereby consent to DMG storing and processing my personal data (name and address of the dental practice, telephone number, email address and other contact details). Processing is carried out exclusively for the purpose of being listed and searchable in the Icon Dentist Finder, which DMG implements as a patient tool. My consent also applies in the event of a revision or reorganisation of the design of the Icon website or the Icon Dentist Finder by DMG, resulting in corresponding changes.</p>
+        <p class="consent-text">I am aware that I am entitled at any time to request that DMG provide comprehensive information about my personal data that has been stored, and that I can revoke this consent at any time for future use — my data will then be deleted, without affecting the legitimacy of processing carried out up until that point.</p>
+        <p class="consent-text">I can send my declaration of revocation at any time by emailing <a href="mailto:privacy@dmg-dental.com">privacy@dmg-dental.com</a>.</p>
+        <div class="checkbox-row">
+          <input type="checkbox" id="consent" name="consent" required>
+          <label for="consent">I consent to the above.</label>
+        </div>
+      </div>
+
+      <p class="error-text" id="form-error" style="display:none;"></p>
+
+      <button type="submit" class="btn-submit" id="submit-btn">Send details</button>
+    </form>
+  </div>
+
+  <div id="confirmation">
+    <h2>Thank you</h2>
+    <p>Your registration has been received. A member of the team will review your details shortly and get in touch if anything further is needed.</p>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('reg-form');
+const submitBtn = document.getElementById('submit-btn');
+const errorEl = document.getElementById('form-error');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  errorEl.style.display = 'none';
+
+  const treatmentProximal = document.getElementById('treatmentProximal').checked;
+  const treatmentSmooth = document.getElementById('treatmentSmooth').checked;
+  if (!treatmentProximal && !treatmentSmooth) {
+    errorEl.textContent = 'Please select at least one type of treatment.';
+    errorEl.style.display = 'block';
+    return;
+  }
+  if (!document.getElementById('consent').checked) {
+    errorEl.textContent = 'Please consent to data storage and processing to continue.';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  const payload = {
+    practiceType: document.getElementById('practiceType').value,
+    name: document.getElementById('name').value.trim(),
+    street: document.getElementById('street').value.trim(),
+    postcode: document.getElementById('postcode').value.trim(),
+    city: document.getElementById('city').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    fax: document.getElementById('fax').value.trim(),
+    website: document.getElementById('website').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    treatmentProximal,
+    treatmentSmooth,
+    consent: true,
+    website2: document.getElementById('website2').value, // honeypot
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending…';
+
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new Error(body.error || 'Something went wrong. Please try again.');
+    }
+    document.getElementById('form-view').style.display = 'none';
+    document.getElementById('confirmation').style.display = 'block';
+  } catch (err) {
+    errorEl.textContent = err.message;
+    errorEl.style.display = 'block';
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send details';
+  }
+});
+</script>
+</body>
+</html>
